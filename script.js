@@ -363,11 +363,18 @@ function initCursorDot() {
         dot.classList.toggle('is-hover', Boolean(e.target.closest(hoverSelector)));
     }, { passive: true });
 
-    const hideDot = () => dot.classList.remove('is-active');
+     const hideDot = () => dot.classList.remove('is-active');
+
+    const hideWhenOutside = (e) => {
+        // Hilang saat kursor benar-benar keluar dari area web / window
+        if (!e.relatedTarget && !e.toElement) hideDot();
+    };
 
     document.addEventListener('pointerleave', hideDot);
     document.addEventListener('mouseleave', hideDot);
     window.addEventListener('blur', hideDot);
+    document.addEventListener('mouseout', hideWhenOutside);
+    window.addEventListener('mouseout', hideWhenOutside);
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) hideDot();
     });
